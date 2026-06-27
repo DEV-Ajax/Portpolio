@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #050505;
+  --color-foreground: #ffffff;
+
+  --color-neon-blue: #00f3ff;
+  --color-neon-purple: #bc13fe;
+  --color-neon-green: #39ff14;
+  --color-neon-pink: #ff00ff;
+
+  --color-cyber-black: #050505;
+  --color-cyber-darker: #0a0a0a;
+  --color-cyber-dark: #121212;
+  --color-cyber-gray: #1a1a1a;
+
+  --shadow-neon-blue: 0 0 10px #00f3ff, 0 0 20px #00f3ff;
+  --shadow-neon-purple: 0 0 10px #bc13fe, 0 0 20px #bc13fe;
+  --shadow-neon-green: 0 0 10px #39ff14, 0 0 20px #39ff14;
+
+  --animate-glow-pulse: glow-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px currentColor); }
+    50% { opacity: 0.8; filter: drop-shadow(0 0 20px currentColor); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  :root {
+    --background: 5 5 5;
+    --foreground: 255 255 255;
+  }
+
+  body {
+    @apply bg-cyber-black text-white selection:bg-neon-blue/30;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-cyber-black;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyber-gray rounded-full hover:bg-neon-blue/50 transition-colors;
+  }
+}
+
+@layer components {
+  .neon-border {
+    @apply border border-neon-blue/50 shadow-neon-blue/20 hover:border-neon-blue hover:shadow-neon-blue/40 transition-all duration-300;
+  }
+
+  .neon-text {
+    @apply text-neon-blue drop-shadow-[0_0_8px_rgba(0,243,255,0.8)];
+  }
+
+  .btn-neon {
+    @apply relative px-6 py-2 bg-transparent border border-neon-blue text-neon-blue rounded-md overflow-hidden transition-all duration-300 hover:bg-neon-blue hover:text-black hover:shadow-neon-blue;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl;
+  }
+}
